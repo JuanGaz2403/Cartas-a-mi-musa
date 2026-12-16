@@ -48,9 +48,9 @@
             background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
         }
 
-        /* PORTADA (PC por defecto) */
+        /* PORTADA (Fija en el fondo para verse también detrás de las cartas) */
         #abismo-screen {
-            position: absolute;
+            position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
@@ -88,9 +88,8 @@
             letter-spacing: 2px;
             font-size: 0.85rem;
             z-index: 20;
-            background-color: rgba(7, 10, 7, 0.78);
-            border: 1px solid rgba(197, 160, 89, 0.45);
-            padding: 8px 16px;
+            background-color: rgba(7, 10, 7, 0.75);
+            padding: 6px 12px;
             border-radius: 4px;
             margin-top: 20px;
         }
@@ -104,7 +103,7 @@
             width: 100vw;
             height: 100vh;
             height: 100dvh;
-            background: rgba(7, 10, 7, 0.95);
+            background: rgba(7, 10, 7, 0.92);
             z-index: 20;
             color: #e0e0e0;
             font-family: monospace;
@@ -136,7 +135,7 @@
             font-size: 0.95rem;
         }
 
-        /* CARTA (PC por defecto) */
+        /* CARTA (Fondo semitransparente para dejar ver la portada atrás) */
         #overlay-carta {
             position: fixed;
             top: 0;
@@ -144,7 +143,7 @@
             width: 100vw;
             height: 100vh;
             height: 100dvh;
-            background-color: rgba(7, 10, 7, 0.85);
+            background-color: rgba(7, 10, 7, 0.45);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -157,10 +156,10 @@
             padding: 12px;
             width: 100%;
             max-width: 650px;
-            max-height: 88dvh;
+            max-height: 86dvh;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 0 50px rgba(0,0,0,1);
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
         }
 
         .carta-inner {
@@ -224,24 +223,25 @@
             color: #f4f4f4;
         }
 
-        /* AJUSTES FINOS PARA CELULAR */
+        /* AJUSTES PARA CELULAR */
         @media (max-width: 600px) {
             #abismo-screen {
-                background-size: contain;
+                background-size: cover;
                 background-position: center;
-                justify-content: space-between;
-                padding: 42px 16px 52px 16px;
+                justify-content: flex-start;
+                padding: 45px 10px 20px 10px;
             }
 
             .abismo-hint {
-                font-size: 0.74rem;
-                letter-spacing: 2px;
+                font-size: 0.68rem;
+                letter-spacing: 1.5px;
+                white-space: nowrap;
             }
 
             #btn-prologo {
-                margin-top: 0;
-                font-size: 0.8rem;
-                padding: 10px 18px;
+                margin-top: 16px;
+                font-size: 0.75rem;
+                padding: 6px 12px;
             }
 
             .prologo-caja {
@@ -260,16 +260,16 @@
             }
 
             #overlay-carta {
-                padding: 10px;
+                padding: 14px;
             }
 
             .carta-box {
                 padding: 6px;
-                max-height: 84dvh;
+                max-height: 82dvh;
             }
 
             .carta-inner {
-                padding: 20px 15px;
+                padding: 20px 16px;
             }
 
             .carta-header {
@@ -279,7 +279,7 @@
             }
 
             .carta-texto {
-                font-size: 0.95rem;
+                font-size: 0.94rem;
                 line-height: 1.65;
                 margin-bottom: 20px;
             }
@@ -447,7 +447,7 @@
             menuOverlay.style.left = '0';
             menuOverlay.style.width = '100vw';
             menuOverlay.style.height = '100dvh';
-            menuOverlay.style.backgroundColor = 'rgba(7, 10, 7, 0.96)';
+            menuOverlay.style.backgroundColor = 'rgba(7, 10, 7, 0.92)';
             menuOverlay.style.zIndex = '20';
             menuOverlay.style.display = 'flex';
             menuOverlay.style.flexDirection = 'column';
