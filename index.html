@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartas a mi musa: Las cartas que Nietzsche no pudo enviar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --abyss-bg: #070A07;
+            --navy-shadow: #1C2541;
+            --text-cream: #CFC9A2;
+            --text-white: #F2EFE9;
+            --accent-gold: #C5A059;
+            --accent-red: #FF3B30;
+            --font-serif: 'EB Garamond', serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--abyss-bg);
+            color: var(--text-cream);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.04;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        #abismo-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 2s ease-in-out, transform 2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .abismo-quote {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-style: italic;
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .abismo-action {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        #eco-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            padding: 4rem;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            transition: opacity 2s ease-in-out 1s;
+            background: radial-gradient(circle at center, var(--navy-shadow) 0%, var(--abyss-bg) 80%);
+        }
+
+        .carta-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 4rem;
+        }
+
+        .header-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .poema-texto {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--text-white);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            opacity: 0.9;
+        }
+
+        .visual-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .polaroid {
+            background-color: #EAE6D7;
+            padding: 1rem 1rem 4rem 1rem;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 20px 40px rgba(0,0,0,0.5);
+            transform: rotate(2deg);
+            transition: transform 0.5s ease;
+        }
+
+            .polaroid:hover {
+                transform: rotate(0deg) scale(1.02);
+            }
+
+        .polaroid-img {
+            width: 350px;
+            height: 350px;
+            background-color: #111;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+            background-image: url('https://images.unsplash.com/photo-1502014822147-1aedfb0676e0?q=80&w=800&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(80%) contrast(120%) sepia(30%);
+        }
+
+        .audio-status {
+            margin-top: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-red);
+            letter-spacing: 1px;
+        }
+
+        .poema-autor {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            margin-top: 2rem;
+            opacity: 0.6;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <div id="abismo-screen" onclick="entrarAlAbismo()" style="position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #070A07; background-image: url('img/portada.png'); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 10; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 50px; cursor: pointer; transition: opacity 1.5s ease, transform 1.5s ease;">
+        <p style="color: #C5A059; font-family: monospace; letter-spacing: 4px; font-size: 0.9rem; text-shadow: 0 0 5px #000000;">[ HAZ CLIC PARA ENTRAR AL ABISMO ]</p>
+        <div id="btn-prologo" onclick="abrirPrologo(event)" style="font-family: monospace; color: #C5A059; cursor: pointer; letter-spacing: 2px; font-size: 0.8rem; z-index: 20; background-color: rgba(7, 10, 7, 0.7); padding: 5px 10px; border-radius: 4px; margin-top: 20px;">
+            [ PRÓLOGO ]
+        </div>
+    </div>
+
+    <div id="prologo-modal" style="display: none; position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(7, 10, 7, 0.95); z-index: 20; color: #e0e0e0; font-family: monospace; justify-content: center; align-items: center; text-align: center; padding: 20px;">
+        <div style="max-width: 600px; border: 1px solid #C5A059; padding: 40px; background: #1C2541;">
+            <h2 style="color: #C5A059; margin-bottom: 20px;">EL DIARIO SIN NOMBRE</h2>
+            <p style="line-height: 1.8; margin-bottom: 30px;">
+                Empecé a escribir para llenar el abismo que llevo dentro. Ignoro si es mi aliado o mi verdugo; solo sé que ruge y exige una voz.<br><br>
+                Estas cartas son el reflejo desnudo de mi espíritu. A veces le hablan a mi musa, a veces a fantasmas perdidos, pero el destinatario siempre quedará en las sombras del anonimato. Las escribo así para que tú, al leerlas, puedas ponerles el rostro de quien atormenta o ilumina tus propios pensamientos.<br><br>
+                Llámame Juan, o llámame el eco de un filósofo que aprendió a amar su destino. Este es mi espacio: las palabras que el silencio ahogó, las cartas que quizá el propio Nietzsche quiso escribirle a su musa... o a un mundo que nunca lo entendió.
+            </p>
+            <span onclick="cerrarPrologo(event)" style="color: #FF3B30; cursor: pointer;">[ VOLVER A LA PORTADA ]</span>
+        </div>
+    </div>
+
+    <div id="eco-screen">
+        <div class="carta-container">
+            <div class="carta-container">
+                <div class="header-meta" id="meta-datos">
+                    CARTAS A MI MUSA // CARTA Nº <span id="num-carta">000</span> // <span id="fecha-carta">--.--.----</span>
+                </div>
+                <div class="poema-texto" id="cuerpo-poema">Cargando ecos...</div>
+                <div class="poema-autor" id="autor-poema"></div>
+            </div>
+        </div>
+
+        <div class="visual-container">
+            <div class="polaroid">
+                <div class="polaroid-img"></div>
+            </div>
+            <div class="audio-status" id="estado-emocion">
+                // EMOCIÓN: SINCRONIZANDO...
+            </div>
+        </div>
+    </div>
+
+    <script>
+                let sonidoClick = new Audio('audios/click.mp3');
+                let sonidoVacio = new Audio('audios/vacio.mp3');
+                sonidoVacio.loop = true;
+                let vozNietzsche = null;
+                let listaCartas = [];
+
+                async function entrarAlAbismo() {
+                    const pantalla = document.getElementById('abismo-screen');
+                    if (pantalla) {
+                        pantalla.onclick = null;
+                        pantalla.style.cursor = 'default';
+                        pantalla.style.pointerEvents = 'none';
+                        pantalla.style.zIndex = '1';
+                        const elementosHijos = pantalla.children;
+                        for (let i = 0; i < elementosHijos.length; i++) {
+                            elementosHijos[i].style.transition = 'opacity 1s ease';
+                            elementosHijos[i].style.opacity = '0';
+                        }
+                    }
+
+                    try {
+                        sonidoClick.play().catch(e => { });
+                        sonidoVacio.play().catch(e => { });
+                    } catch (e) { }
+
+                    setTimeout(async () => {
+                        try {
+                            const response = await fetch('cartas.json');
+                            if (!response.ok) throw new Error("No se pudo cargar cartas.json");
+
+                            const dataTodas = await response.json();
+                            if (Array.isArray(dataTodas) && dataTodas.length > 0) {
+                                listaCartas = dataTodas;
+                                mostrarCarta(listaCartas[0]);
+                            } else {
+                                alert("Aún no se han escrito cartas en el abismo.");
+                            }
+                        } catch (error) {
+                            console.error("Error general al cargar las cartas:", error);
+                            alert("Hubo un error al buscar en el abismo.");
+                        }
+                    }, 2000);
+                }
+
+                function mostrarCarta(carta) {
+                    const overlayViejo = document.getElementById('overlay-carta');
+                    if (overlayViejo) {
+                        overlayViejo.remove();
+                    }
+
+                    if (vozNietzsche) {
+                        vozNietzsche.pause();
+                        vozNietzsche.currentTime = 0;
+                    }
+
+                    const data = carta.value || carta;
+                    const numero = data.numero || data.Numero || "???";
+                    const texto = data.textoPoema || data.TextoPoema || "";
+                    const inspiracion = data.inspiracion || data.Inspiracion || "";
+                    let audioUrl = data.audioUrl || data.AudioUrl || "";
+
+                    // Quita la barra inicial "/" para que funcione perfecto en GitHub Pages
+                    if (audioUrl.startsWith('/')) {
+                        audioUrl = audioUrl.replace(/^\/+/, '');
+                    }
+
+                    const fechaCruda = data.fechaPublicacion || data.FechaPublicacion || new Date().toISOString();
+                    const dateObj = new Date(fechaCruda);
+                    const fechaFormateada = dateObj.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                    const overlay = document.createElement('div');
+                    overlay.id = 'overlay-carta';
+                    overlay.style.position = 'fixed';
+                    overlay.style.top = '0';
+                    overlay.style.left = '0';
+                    overlay.style.width = '100vw';
+                    overlay.style.height = '100vh';
+                    overlay.style.backgroundColor = 'rgba(7, 10, 7, 0.85)';
+                    overlay.style.display = 'flex';
+                    overlay.style.justifyContent = 'center';
+                    overlay.style.alignItems = 'center';
+                    overlay.style.zIndex = '15';
+
+                    const contenedorCarta = document.createElement('div');
+                    contenedorCarta.style.backgroundColor = '#e5e5e5';
+                    contenedorCarta.style.padding = '12px';
+                    contenedorCarta.style.width = '90%';
+                    contenedorCarta.style.maxWidth = '650px';
+                    contenedorCarta.style.boxShadow = '0 0 50px rgba(0,0,0,1)';
+
+                    contenedorCarta.innerHTML = `
+                        <div style="border: 1px solid #1C2541; padding: 35px; background-color: #f4f4f4; color: #1C2541; font-family: 'Times New Roman', serif;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 25px; font-size: 0.9rem; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                                <span style="font-weight: bold; letter-spacing: 1px;">FRAGMENTO #${numero}</span>
+                                <span style="font-style: italic;">${fechaFormateada}</span>
+                            </div>
+
+                            <p style="white-space: pre-wrap; font-size: 1.15rem; line-height: 1.8; text-align: left; margin-bottom: 35px;">${texto}</p>
+
+                            <div style="border-top: 1px dotted #ccc; padding-top: 15px; margin-bottom: 20px;">
+                                <p style="font-size: 0.9rem; color: #777; font-style: italic; text-align: left; margin: 0;">${inspiracion}</p>
+                            </div>
+
+                            <div style="text-align: center; margin-top: 25px;">
+                                <span style="cursor: pointer; letter-spacing: 2px; font-size: 0.85rem; font-weight: bold; color: #1C2541; border: 1px solid #1C2541; padding: 8px 15px; transition: all 0.3s;"
+                                      onclick="abrirMenuCartas()"
+                                      onmouseover="this.style.backgroundColor='#1C2541'; this.style.color='#f4f4f4';"
+                                      onmouseout="this.style.backgroundColor='transparent'; this.style.color='#1C2541';">
+                                    [ ARCHIVO DE CARTAS ]
+                                </span>
+                            </div>
+                        </div>
+                    `;
+
+                    overlay.appendChild(contenedorCarta);
+                    document.body.appendChild(overlay);
+
+                    if (audioUrl) {
+                        vozNietzsche = new Audio(audioUrl);
+                        vozNietzsche.play().catch(e => console.log("Audio bloqueado por el navegador, se requiere interacción."));
+                    }
+                }
+
+                window.abrirMenuCartas = function() {
+                    try { sonidoClick.play(); } catch(e) {}
+
+                    if (document.getElementById('menu-cartas')) return;
+
+                    const menuOverlay = document.createElement('div');
+                    menuOverlay.id = 'menu-cartas';
+                    menuOverlay.style.position = 'fixed';
+                    menuOverlay.style.top = '0';
+                    menuOverlay.style.left = '0';
+                    menuOverlay.style.width = '100vw';
+                    menuOverlay.style.height = '100vh';
+                    menuOverlay.style.backgroundColor = 'rgba(7, 10, 7, 0.96)';
+                    menuOverlay.style.zIndex = '20';
+                    menuOverlay.style.display = 'flex';
+                    menuOverlay.style.flexDirection = 'column';
+                    menuOverlay.style.justifyContent = 'center';
+                    menuOverlay.style.alignItems = 'center';
+                    menuOverlay.style.color = '#e5e5e5';
+                    menuOverlay.style.fontFamily = "'Courier New', Courier, monospace";
+
+                    let listaHtml = `
+                        <h2 style="letter-spacing: 4px; margin-bottom: 30px; color: #C5A059; font-family: 'Times New Roman', serif;">EL DIARIO SIN NOMBRE</h2>
+                        <div style="max-height: 60vh; overflow-y: auto; width: 80%; max-width: 500px; text-align: left; border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 10px 0;">
+                    `;
+
+                    listaCartas.forEach((carta, index) => {
+                        const numero = carta.numero || carta.Numero;
+                        const fecha = new Date(carta.fechaPublicacion || carta.FechaPublicacion).toLocaleDateString('es-ES');
+
+                        listaHtml += `
+                            <div style="padding: 15px; border-bottom: 1px solid #222; cursor: pointer; transition: background 0.3s;"
+                                 onclick="seleccionarCartaPorIndice(${index})"
+                                 onmouseover="this.style.backgroundColor='#1C2541'"
+                                 onmouseout="this.style.backgroundColor='transparent'">
+                                <span style="font-weight: bold; color: #C5A059; letter-spacing: 1px;">Fragmento ${numero}</span>
+                                <span style="float: right; color: #888; font-size: 0.9rem; margin-top: 2px;">${fecha}</span>
+                            </div>
+                        `;
+                    });
+
+                    listaHtml += `
+                        </div>
+                        <div style="margin-top: 40px; cursor: pointer; letter-spacing: 2px; border: 1px solid #555; padding: 10px 20px; color: #888; transition: all 0.3s;"
+                             onclick="cerrarMenuCartas()"
+                             onmouseover="this.style.borderColor='#C5A059'; this.style.color='#C5A059'"
+                             onmouseout="this.style.borderColor='#555'; this.style.color='#888'">
+                            [ CERRAR ARCHIVO ]
+                        </div>
+                    `;
+
+                    menuOverlay.innerHTML = listaHtml;
+                    document.body.appendChild(menuOverlay);
+                };
+
+                window.cerrarMenuCartas = function() {
+                    try { sonidoClick.play(); } catch(e) {}
+                    const menu = document.getElementById('menu-cartas');
+                    if (menu) menu.remove();
+                };
+
+                window.seleccionarCartaPorIndice = function(index) {
+                    cerrarMenuCartas();
+                    mostrarCarta(listaCartas[index]);
+                };
+
+                function abrirPrologo(event) {
+                    event.stopPropagation();
+                    const modal = document.getElementById('prologo-modal');
+                    if (modal) modal.style.display = 'flex';
+                }
+
+                function cerrarPrologo(event) {
+                    event.stopPropagation();
+                    const modal = document.getElementById('prologo-modal');
+                    if (modal) modal.style.display = 'none';
+                }
+    </script>
+</body>
+</html>
