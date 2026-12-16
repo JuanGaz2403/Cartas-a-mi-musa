@@ -352,7 +352,7 @@
 
             setTimeout(async () => {
                 try {
-                    const response = await fetch('cartas.json');
+                    const response = await fetch('cartas.json?t=' + Date.now(), { cache: 'no-store' });
                     if (!response.ok) throw new Error("No se pudo cargar cartas.json");
 
                     const dataTodas = await response.json();
