@@ -199,6 +199,7 @@
         opacity: 0.6;
         letter-spacing: 1px;
     }
+    
 </style>
 </head>
 <body>
@@ -212,15 +213,16 @@
         </div>
     </div>
 
-    <div id="prologo-modal">
-        <div class="prologo-caja">
-            <h2>EL DIARIO SIN NOMBRE</h2>
-            <p>
+        <div id="prologo-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(7, 10, 7, 0.95); z-index: 20; color: #e0e0e0; font-family: monospace; justify-content: center; align-items: center; text-align: center; padding: 20px;">
+            <div style="max-width: 600px; border: 1px solid #C5A059; padding: 40px; background: #1C2541; max-height: 90vh; overflow-y: auto;">
+                <h2 style="color: #C5A059; margin-bottom: 20px;">EL DIARIO SIN NOMBRE</h2>
+                <p style="line-height: 1.8; margin-bottom: 30px;">
                 Empecé a escribir para llenar el abismo que llevo dentro. Ignoro si es mi aliado o mi verdugo; solo sé que ruge y exige una voz.<br><br>
                 Estas cartas son el reflejo desnudo de mi espíritu. A veces le hablan a mi musa, a veces a fantasmas perdidos, pero el destinatario siempre quedará en las sombras del anonimato. Las escribo así para que tú, al leerlas, puedas ponerles el rostro de quien atormenta o ilumina tus propios pensamientos.<br><br>
                 Llámame Juan, o llámame el eco de un filósofo que aprendió a amar su destino. Este es mi espacio: las palabras que el silencio ahogó, las cartas que quizá el propio Nietzsche quiso escribirle a su musa... o a un mundo que nunca lo entendió.
-            </p>
-            <span onclick="cerrarPrologo(event)" style="color: #FF3B30; cursor: pointer; display: inline-block; padding: 8px;">[ VOLVER A LA PORTADA ]</span>
+                </p>
+            <span onclick="cerrarPrologo(event)" style="color: #FF3B30; cursor: pointer;">[ VOLVER A LA PORTADA ]</span>
+            </div>
         </div>
     </div>
 
