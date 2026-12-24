@@ -269,66 +269,122 @@
             }, 2000);
         }
 
-        function mostrarCarta(carta) {
+                function mostrarCarta(carta) {
             const overlayViejo = document.getElementById('overlay-carta');
             if (overlayViejo) {
                 overlayViejo.remove();
             }
-
+        
             if (vozNietzsche) {
                 vozNietzsche.pause();
                 vozNietzsche.currentTime = 0;
             }
-
+        
             const data = carta.value || carta;
             const numero = data.numero || data.Numero || "???";
             const texto = data.textoPoema || data.TextoPoema || "";
             const inspiracion = data.inspiracion || data.Inspiracion || "";
             let audioUrl = data.audioUrl || data.AudioUrl || "";
-
+        
+            // Quita la barra inicial "/" para que funcione perfecto en GitHub Pages
             if (audioUrl.startsWith('/')) {
                 audioUrl = audioUrl.replace(/^\/+/, '');
             }
-
+        
             const fechaCruda = data.fechaPublicacion || data.FechaPublicacion || new Date().toISOString();
             const dateObj = new Date(fechaCruda);
-            const esMovil = window.innerWidth <= 600;
-            const fechaFormateada = dateObj.toLocaleDateString('es-ES', {
-                year: 'numeric',
-                month: esMovil ? 'short' : 'long',
-                day: 'numeric'
-            });
-
+            const fechaFormateada = dateObj.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+        
             const overlay = document.createElement('div');
             overlay.id = 'overlay-carta';
-
+            overlay.style.position = 'fixed';
+            overlay.style.top = '0';
+            overlay.style.left = '0';
+            overlay.style.width = '100vw';
+            overlay.style.height = '100vh';
+            overlay.style.backgroundColor = 'rgba(7, 10, 7, 0.85)';
+            overlay.style.display = 'flex';
+            overlay.style.justifyContent = 'center';
+            overlay.style.alignItems = 'center';
+            overlay.style.padding = '20px';
+            overlay.style.zIndex = '15';
+        
             const contenedorCarta = document.createElement('div');
-            contenedorCarta.className = 'carta-box';
-
+            contenedorCarta.style.backgroundColor = '#e5e5e5';
+            contenedorCarta.style.padding = '12px';
+            contenedorCarta.style.width = '90%';
+            contenedorCarta.style.maxWidth = '650px';
+            contenedorCarta.style.maxHeight = '90vh'; // Evita que se corte arriba/abajo
+            contenedorCarta.style.overflowY = 'auto';  // Activa el scroll dentro de la carta
+            contenedorCarta.style.position = 'relative';
+            contenedorCarta.style.boxShadow = '0 0 50px rgba(0,0,0,1)';
+            contenedorCarta.style.scrollBehavior = 'smooth';
+        
             contenedorCarta.innerHTML = `
-                <div class="carta-inner">
-                    <div class="carta-header">
-                        <span style="font-weight: bold; letter-spacing: 1px; white-space: nowrap;">FRAGMENTO #${numero}</span>
-                        <span style="font-style: italic; text-align: right;">${fechaFormateada}</span>
+                <div style="border: 1px solid #1C2541; padding: 35px; background-color: #f4f4f4; color: #1C2541; font-family: 'Times New Roman', serif;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 25px; font-size: 0.9rem; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <span style="font-weight: bold; letter-spacing: 1px;">FRAGMENTO #${numero}</span>
+                        <span style="font-style: italic;">${fechaFormateada}</span>
                     </div>
-
-                    <p class="carta-texto">${texto}</p>
-
-                    <div class="carta-inspiracion">
-                        <p>${inspiracion}</p>
+        
+                    <p style="white-space: pre-wrap; font-size: 1.15rem; line-height: 1.8; text-align: left; margin-bottom: 35px;">${texto}</p>
+        
+                    <div style="border-top: 1px dotted #ccc; padding-top: 15px; margin-bottom: 20px;">
+                        <p style="font-size: 0.9rem; color: #777; font-style: italic; text-align: left; margin: 0;">${inspiracion}</p>
                     </div>
-
-                    <div style="text-align: center; margin-top: 16px;">
-                        <span class="btn-archivo" onclick="abrirMenuCartas()">
+        
+                    <div style="text-align: center; margin-top: 25px;">
+                        <span style="cursor: pointer; letter-spacing: 2px; font-size: 0.85rem; font-weight: bold; color: #1C2541; border: 1px solid #1C2541; padding: 8px 15px; transition: all 0.3s;"
+                              onclick="abrirMenuCartas()"
+                              onmouseover="this.style.backgroundColor='#1C2541'; this.style.color='#f4f4f4';"
+                              onmouseout="this.style.backgroundColor='transparent'; this.style.color='#1C2541';">
                             [ ARCHIVO DE CARTAS ]
                         </span>
                     </div>
                 </div>
             `;
-
+        
+            // Flechita visual para bajar si el poema es largo
+            const flechaBajar = document.createElement('div');
+            flechaBajar.innerHTML = '↓';
+            flechaBajar.style.position = 'fixed';
+            flechaBajar.style.bottom = '7vh';
+            flechaBajar.style.left = '50%';
+            flechaBajar.style.transform = 'translateX(-50%)';
+            flechaBajar.style.width = '34px';
+            flechaBajar.style.height = '34px';
+            flechaBajar.style.borderRadius = '50%';
+            flechaBajar.style.backgroundColor = '#1C2541';
+            flechaBajar.style.color = '#f4f4f4';
+            flechaBajar.style.display = 'none';
+            flechaBajar.style.justifyContent = 'center';
+            flechaBajar.style.alignItems = 'center';
+            flechaBajar.style.fontSize = '1.1rem';
+            flechaBajar.style.cursor = 'pointer';
+            flechaBajar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.4)';
+            flechaBajar.style.zIndex = '16';
+            flechaBajar.style.transition = 'opacity 0.3s';
+        
+            flechaBajar.onclick = () => {
+                contenedorCarta.scrollBy({ top: 260, behavior: 'smooth' });
+            };
+        
             overlay.appendChild(contenedorCarta);
+            overlay.appendChild(flechaBajar);
             document.body.appendChild(overlay);
-
+        
+            // Asegura que siempre empiece desde la primera línea
+            contenedorCarta.scrollTop = 0;
+        
+            // Mostrar u ocultar la flecha según si hay texto más abajo
+            const actualizarFlecha = () => {
+                const hayMasAbajo = contenedorCarta.scrollHeight - contenedorCarta.scrollTop > contenedorCarta.clientHeight + 15;
+                flechaBajar.style.display = hayMasAbajo ? 'flex' : 'none';
+            };
+        
+            contenedorCarta.addEventListener('scroll', actualizarFlecha);
+            requestAnimationFrame(actualizarFlecha);
+        
             if (audioUrl) {
                 vozNietzsche = new Audio(audioUrl);
                 vozNietzsche.play().catch(e => console.log("Audio bloqueado por el navegador, se requiere interacción."));
