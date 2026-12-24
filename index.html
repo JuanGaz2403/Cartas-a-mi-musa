@@ -9,220 +9,220 @@
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@300;400&display=swap" rel="stylesheet">
 
     <style>
-    :root {
-        --abyss-bg: #070A07;
-        --navy-shadow: #1C2541;
-        --text-cream: #CFC9A2;
-        --text-white: #F2EFE9;
-        --accent-gold: #C5A059;
-        --accent-red: #FF3B30;
-        --font-serif: 'EB Garamond', serif;
-        --font-mono: 'Fira Code', monospace;
-    }
-
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    body {
-        background-color: var(--abyss-bg);
-        color: var(--text-cream);
-        overflow: hidden;
-        position: relative;
-    }
-
-    .noise-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        pointer-events: none;
-        z-index: 999;
-        opacity: 0.04;
-        background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
-    }
-
-    #abismo-screen {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        z-index: 10;
-        transition: opacity 2s ease-in-out, transform 2s ease-in-out;
-        cursor: pointer;
-    }
-
-    .abismo-quote {
-        font-family: var(--font-serif);
-        font-size: 2rem;
-        font-style: italic;
-        text-align: center;
-        max-width: 600px;
-        margin-bottom: 2rem;
-        letter-spacing: 1px;
-        opacity: 0.8;
-    }
-
-    .abismo-action {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--accent-gold);
-        animation: blink 2s infinite;
-    }
-
-    @keyframes blink {
-        0%, 100% {
-            opacity: 1;
+        :root {
+            --abyss-bg: #070A07;
+            --navy-shadow: #1C2541;
+            --text-cream: #CFC9A2;
+            --text-white: #F2EFE9;
+            --accent-gold: #C5A059;
+            --accent-red: #FF3B30;
+            --font-serif: 'EB Garamond', serif;
+            --font-mono: 'Fira Code', monospace;
         }
 
-        50% {
-            opacity: 0.3;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-    }
 
-    #eco-screen {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        padding: 4rem;
-        opacity: 0;
-        pointer-events: none;
-        z-index: 5;
-        transition: opacity 2s ease-in-out 1s;
-        background: radial-gradient(circle at center, var(--navy-shadow) 0%, var(--abyss-bg) 80%);
-    }
+        body {
+            background-color: var(--abyss-bg);
+            color: var(--text-cream);
+            overflow: hidden;
+            position: relative;
+        }
 
-    .carta-container {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start; /* Evita que el texto largo se corte arriba */
-        padding-right: 2rem;
-        max-height: 100%;
-        overflow-y: auto; /* Permite bajar si el poema es largo */
-        scroll-behavior: smooth;
-    }
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.04;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
 
-    /* Scrollbar sutil en tono dorado */
-    .carta-container::-webkit-scrollbar {
-        width: 6px;
-    }
+        #abismo-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 2s ease-in-out, transform 2s ease-in-out;
+            cursor: pointer;
+        }
 
-    .carta-container::-webkit-scrollbar-track {
-        background: transparent;
-    }
+        .abismo-quote {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-style: italic;
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
 
-    .carta-container::-webkit-scrollbar-thumb {
-        background: rgba(197, 160, 89, 0.45);
-        border-radius: 4px;
-    }
+        .abismo-action {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            animation: blink 2s infinite;
+        }
 
-    .carta-container::-webkit-scrollbar-thumb:hover {
-        background: var(--accent-gold);
-    }
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
 
-    .header-meta {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--accent-gold);
-        margin-bottom: 2rem;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        flex-shrink: 0;
-    }
+            50% {
+                opacity: 0.3;
+            }
+        }
 
-    .poema-texto {
-        font-family: var(--font-serif);
-        font-size: 1.45rem;
-        color: var(--text-white);
-        line-height: 1.75;
-        white-space: pre-wrap;
-        opacity: 0.9;
-        padding-bottom: 2rem;
-    }
+        #eco-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            padding: 4rem;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            transition: opacity 2s ease-in-out 1s;
+            background: radial-gradient(circle at center, var(--navy-shadow) 0%, var(--abyss-bg) 80%);
+        }
 
-    .visual-container {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-    }
+        .carta-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-right: 2rem;
+            max-height: 100%;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
 
-    .polaroid {
-        background-color: #EAE6D7;
-        padding: 1rem 1rem 4rem 1rem;
-        box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 20px 40px rgba(0,0,0,0.5);
-        transform: rotate(2deg);
-        transition: transform 0.5s ease;
-    }
+        .carta-container::-webkit-scrollbar {
+            width: 6px;
+        }
 
-    .polaroid:hover {
-        transform: rotate(0deg) scale(1.02);
-    }
+        .carta-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
 
-    .polaroid-img {
-        width: 350px;
-        height: 350px;
-        background-color: #111;
-        box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
-        background-image: url('https://images.unsplash.com/photo-1502014822147-1aedfb0676e0?q=80&w=800&auto=format&fit=crop');
-        background-size: cover;
-        background-position: center;
-        filter: grayscale(80%) contrast(120%) sepia(30%);
-    }
+        .carta-container::-webkit-scrollbar-thumb {
+            background: rgba(197, 160, 89, 0.45);
+            border-radius: 4px;
+        }
 
-    .audio-status {
-        margin-top: 2rem;
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--accent-red);
-        letter-spacing: 1px;
-    }
+        .carta-container::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold);
+        }
 
-    .poema-autor {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--accent-gold);
-        margin-top: 1.5rem;
-        opacity: 0.6;
-        letter-spacing: 1px;
-    }
-    
-</style>
+        .header-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            flex-shrink: 0;
+        }
+
+        .poema-texto {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            color: var(--text-white);
+            line-height: 1.75;
+            white-space: pre-wrap;
+            opacity: 0.9;
+            padding-bottom: 2rem;
+        }
+
+        .visual-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .polaroid {
+            background-color: #EAE6D7;
+            padding: 1rem 1rem 4rem 1rem;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 20px 40px rgba(0,0,0,0.5);
+            transform: rotate(2deg);
+            transition: transform 0.5s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .polaroid-img {
+            width: 350px;
+            height: 350px;
+            background-color: #111;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+            background-image: url('https://images.unsplash.com/photo-1502014822147-1aedfb0676e0?q=80&w=800&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(80%) contrast(120%) sepia(30%);
+        }
+
+        .audio-status {
+            margin-top: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-red);
+            letter-spacing: 1px;
+        }
+
+        .poema-autor {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            margin-top: 1.5rem;
+            opacity: 0.6;
+            letter-spacing: 1px;
+        }
+    </style>
 </head>
 <body>
 
+    <!-- Filtro de ruido global -->
     <div class="noise-overlay"></div>
 
-    <div id="abismo-screen" onclick="entrarAlAbismo()">
-        <p class="abismo-hint">[ HAZ CLIC PARA ENTRAR AL ABISMO ]</p>
-        <div id="btn-prologo" onclick="abrirPrologo(event)">
+    <!-- 1. PANTALLA INICIAL (El Abismo con la portada ajustada) -->
+    <div id="abismo-screen" onclick="entrarAlAbismo()" style="position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #070A07; background-image: url('img/portada.png'); background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 10; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: 50px; cursor: pointer; transition: opacity 1.5s ease, transform 1.5s ease;">
+        <p style="color: #C5A059; font-family: monospace; letter-spacing: 4px; font-size: 0.9rem; text-shadow: 0 0 5px #000000;">[ HAZ CLIC PARA ENTRAR AL ABISMO ]</p>
+        <div id="btn-prologo" onclick="abrirPrologo(event)" style="font-family: monospace; color: #C5A059; cursor: pointer; letter-spacing: 2px; font-size: 0.8rem; z-index: 20; background-color: rgba(7, 10, 7, 0.7); padding: 5px 10px; border-radius: 4px; margin-top: 20px;">
             [ PRÓLOGO ]
         </div>
     </div>
 
-        <div id="prologo-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(7, 10, 7, 0.95); z-index: 20; color: #e0e0e0; font-family: monospace; justify-content: center; align-items: center; text-align: center; padding: 20px;">
-            <div style="max-width: 600px; border: 1px solid #C5A059; padding: 40px; background: #1C2541; max-height: 90vh; overflow-y: auto;">
-                <h2 style="color: #C5A059; margin-bottom: 20px;">EL DIARIO SIN NOMBRE</h2>
-                <p style="line-height: 1.8; margin-bottom: 30px;">
+    <!-- 2. EL MODAL DEL PRÓLOGO -->
+    <div id="prologo-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(7, 10, 7, 0.95); z-index: 20; color: #e0e0e0; font-family: monospace; justify-content: center; align-items: center; text-align: center; padding: 20px;">
+        <div style="max-width: 600px; border: 1px solid #C5A059; padding: 40px; background: #1C2541; max-height: 90vh; overflow-y: auto;">
+            <h2 style="color: #C5A059; margin-bottom: 20px;">EL DIARIO SIN NOMBRE</h2>
+            <p style="line-height: 1.8; margin-bottom: 30px;">
                 Empecé a escribir para llenar el abismo que llevo dentro. Ignoro si es mi aliado o mi verdugo; solo sé que ruge y exige una voz.<br><br>
                 Estas cartas son el reflejo desnudo de mi espíritu. A veces le hablan a mi musa, a veces a fantasmas perdidos, pero el destinatario siempre quedará en las sombras del anonimato. Las escribo así para que tú, al leerlas, puedas ponerles el rostro de quien atormenta o ilumina tus propios pensamientos.<br><br>
                 Llámame Juan, o llámame el eco de un filósofo que aprendió a amar su destino. Este es mi espacio: las palabras que el silencio ahogó, las cartas que quizá el propio Nietzsche quiso escribirle a su musa... o a un mundo que nunca lo entendió.
-                </p>
+            </p>
             <span onclick="cerrarPrologo(event)" style="color: #FF3B30; cursor: pointer;">[ VOLVER A LA PORTADA ]</span>
-            </div>
         </div>
     </div>
 
@@ -271,32 +271,32 @@
             }, 2000);
         }
 
-                function mostrarCarta(carta) {
+        function mostrarCarta(carta) {
             const overlayViejo = document.getElementById('overlay-carta');
             if (overlayViejo) {
                 overlayViejo.remove();
             }
-        
+
             if (vozNietzsche) {
                 vozNietzsche.pause();
                 vozNietzsche.currentTime = 0;
             }
-        
+
             const data = carta.value || carta;
             const numero = data.numero || data.Numero || "???";
             const texto = data.textoPoema || data.TextoPoema || "";
             const inspiracion = data.inspiracion || data.Inspiracion || "";
             let audioUrl = data.audioUrl || data.AudioUrl || "";
-        
+
             // Quita la barra inicial "/" para que funcione perfecto en GitHub Pages
             if (audioUrl.startsWith('/')) {
                 audioUrl = audioUrl.replace(/^\/+/, '');
             }
-        
+
             const fechaCruda = data.fechaPublicacion || data.FechaPublicacion || new Date().toISOString();
             const dateObj = new Date(fechaCruda);
             const fechaFormateada = dateObj.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
-        
+
             const overlay = document.createElement('div');
             overlay.id = 'overlay-carta';
             overlay.style.position = 'fixed';
@@ -310,31 +310,31 @@
             overlay.style.alignItems = 'center';
             overlay.style.padding = '20px';
             overlay.style.zIndex = '15';
-        
+
             const contenedorCarta = document.createElement('div');
             contenedorCarta.style.backgroundColor = '#e5e5e5';
             contenedorCarta.style.padding = '12px';
             contenedorCarta.style.width = '90%';
             contenedorCarta.style.maxWidth = '650px';
-            contenedorCarta.style.maxHeight = '90vh'; // Evita que se corte arriba/abajo
-            contenedorCarta.style.overflowY = 'auto';  // Activa el scroll dentro de la carta
+            contenedorCarta.style.maxHeight = '90vh';
+            contenedorCarta.style.overflowY = 'auto';
             contenedorCarta.style.position = 'relative';
             contenedorCarta.style.boxShadow = '0 0 50px rgba(0,0,0,1)';
             contenedorCarta.style.scrollBehavior = 'smooth';
-        
+
             contenedorCarta.innerHTML = `
                 <div style="border: 1px solid #1C2541; padding: 35px; background-color: #f4f4f4; color: #1C2541; font-family: 'Times New Roman', serif;">
                     <div style="display: flex; justify-content: space-between; margin-bottom: 25px; font-size: 0.9rem; color: #555; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
                         <span style="font-weight: bold; letter-spacing: 1px;">FRAGMENTO #${numero}</span>
                         <span style="font-style: italic;">${fechaFormateada}</span>
                     </div>
-        
+
                     <p style="white-space: pre-wrap; font-size: 1.15rem; line-height: 1.8; text-align: left; margin-bottom: 35px;">${texto}</p>
-        
+
                     <div style="border-top: 1px dotted #ccc; padding-top: 15px; margin-bottom: 20px;">
                         <p style="font-size: 0.9rem; color: #777; font-style: italic; text-align: left; margin: 0;">${inspiracion}</p>
                     </div>
-        
+
                     <div style="text-align: center; margin-top: 25px;">
                         <span style="cursor: pointer; letter-spacing: 2px; font-size: 0.85rem; font-weight: bold; color: #1C2541; border: 1px solid #1C2541; padding: 8px 15px; transition: all 0.3s;"
                               onclick="abrirMenuCartas()"
@@ -345,7 +345,7 @@
                     </div>
                 </div>
             `;
-        
+
             // Flechita visual para bajar si el poema es largo
             const flechaBajar = document.createElement('div');
             flechaBajar.innerHTML = '↓';
@@ -366,27 +366,25 @@
             flechaBajar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.4)';
             flechaBajar.style.zIndex = '16';
             flechaBajar.style.transition = 'opacity 0.3s';
-        
+
             flechaBajar.onclick = () => {
                 contenedorCarta.scrollBy({ top: 260, behavior: 'smooth' });
             };
-        
+
             overlay.appendChild(contenedorCarta);
             overlay.appendChild(flechaBajar);
             document.body.appendChild(overlay);
-        
-            // Asegura que siempre empiece desde la primera línea
+
             contenedorCarta.scrollTop = 0;
-        
-            // Mostrar u ocultar la flecha según si hay texto más abajo
+
             const actualizarFlecha = () => {
                 const hayMasAbajo = contenedorCarta.scrollHeight - contenedorCarta.scrollTop > contenedorCarta.clientHeight + 15;
                 flechaBajar.style.display = hayMasAbajo ? 'flex' : 'none';
             };
-        
+
             contenedorCarta.addEventListener('scroll', actualizarFlecha);
             requestAnimationFrame(actualizarFlecha);
-        
+
             if (audioUrl) {
                 vozNietzsche = new Audio(audioUrl);
                 vozNietzsche.play().catch(e => console.log("Audio bloqueado por el navegador, se requiere interacción."));
